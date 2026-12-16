@@ -1,6 +1,6 @@
 \pset footer off
-\echo 'Èíäåêñû áàçû äàííûõ'
-SELECT tablename AS "Òàáëèöà", indexname AS "Èíäåêñ", indexdef AS "Îïðåäåëåíèå" FROM pg_indexes WHERE schemaname = 'public' AND indexname LIKE 'ix_%' ORDER BY 1, 2;
-\echo 'Ïëàí çàïðîñà ïîèñêà áðîíè ìåñòà ñ èñïîëüçîâàíèåì èíäåêñà'
+\echo 'Ð˜Ð½Ð´ÐµÐºÑÑ‹ Ð±Ð°Ð·Ñ‹ Ð´Ð°Ð½Ð½Ñ‹Ñ…'
+SELECT tablename AS "Ð¢Ð°Ð±Ð»Ð¸Ñ†Ð°", indexname AS "Ð˜Ð½Ð´ÐµÐºÑ", indexdef AS "ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ðµ" FROM pg_indexes WHERE schemaname = 'public' AND indexname LIKE 'ix_%' ORDER BY 1, 2;
+\echo 'ÐŸÐ»Ð°Ð½ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ° Ð¿Ð¾Ð¸ÑÐºÐ° Ð±Ñ€Ð¾Ð½Ð¸ Ð¼ÐµÑÑ‚Ð° Ñ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸ÐµÐ¼ Ð¸Ð½Ð´ÐµÐºÑÐ°'
 SET enable_seqscan = off;
 EXPLAIN SELECT * FROM bookings WHERE workstation_id = 3 AND start_at >= '2026-12-16';

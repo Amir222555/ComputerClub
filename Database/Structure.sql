@@ -1,5 +1,5 @@
 \pset footer off
-\echo 'Таблицы базы данных computer_club'
+\echo 'РўР°Р±Р»РёС†С‹ Р±Р°Р·С‹ РґР°РЅРЅС‹С… computer_club'
 \dt+
-\echo 'Структура таблицы bookings'
+\echo 'РЎС‚СЂСѓРєС‚СѓСЂР° С‚Р°Р±Р»РёС†С‹ bookings'
 \d bookings

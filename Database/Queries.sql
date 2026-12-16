@@ -1,13 +1,13 @@
 \pset footer off
-\echo '1. Поиск: свободные места зоны VIP, сортировка по коду'
+\echo '1. РџРѕРёСЃРє: СЃРІРѕР±РѕРґРЅС‹Рµ РјРµСЃС‚Р° Р·РѕРЅС‹ VIP, СЃРѕСЂС‚РёСЂРѕРІРєР° РїРѕ РєРѕРґСѓ'
 SELECT code, zone, gpu, monitor_hz FROM v_workstations WHERE status = 'free' AND zone = 'VIP' ORDER BY code;
-\echo '2. Фильтрация: история сеансов клиента по номеру телефона'
+\echo '2. Р¤РёР»СЊС‚СЂР°С†РёСЏ: РёСЃС‚РѕСЂРёСЏ СЃРµР°РЅСЃРѕРІ РєР»РёРµРЅС‚Р° РїРѕ РЅРѕРјРµСЂСѓ С‚РµР»РµС„РѕРЅР°'
 SELECT s.session_id, w.code AS workstation, t.name AS tariff, to_char(s.started_at, 'DD.MM.YYYY HH24:MI') AS started, s.cost
 FROM sessions s JOIN clients c USING (client_id) JOIN workstations w USING (workstation_id) JOIN tariffs t USING (tariff_id)
 WHERE c.phone = '+79292908793' ORDER BY s.started_at DESC LIMIT 5;
-\echo '3. Сортировка: топ-5 клиентов по сумме оплат за декабрь'
+\echo '3. РЎРѕСЂС‚РёСЂРѕРІРєР°: С‚РѕРї-5 РєР»РёРµРЅС‚РѕРІ РїРѕ СЃСѓРјРјРµ РѕРїР»Р°С‚ Р·Р° РґРµРєР°Р±СЂСЊ'
 SELECT c.full_name, count(*) AS visits, sum(p.amount) AS total
 FROM payments p JOIN sessions s USING (session_id) JOIN clients c USING (client_id)
 WHERE p.paid_at >= '2026-12-01' GROUP BY c.full_name ORDER BY total DESC LIMIT 5;
-\echo '4. Выручка за период 01.12.2026-14.12.2026 по зонам'
+\echo '4. Р’С‹СЂСѓС‡РєР° Р·Р° РїРµСЂРёРѕРґ 01.12.2026-14.12.2026 РїРѕ Р·РѕРЅР°Рј'
 SELECT * FROM revenue_for_period('2026-12-01', '2026-12-14');
