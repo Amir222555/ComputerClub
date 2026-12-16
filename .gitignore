@@ -1,0 +1,7 @@
+bin/
+obj/
+Backups/
+*.backup
+*.user
+.vs/
+~$*
